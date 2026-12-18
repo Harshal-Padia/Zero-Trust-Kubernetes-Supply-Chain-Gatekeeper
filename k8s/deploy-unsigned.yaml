@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unsigned-demo
+  namespace: prod
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: unsigned-demo
+  template:
+    metadata:
+      labels:
+        app: unsigned-demo
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: app
+          image: ghcr.io/harshal-padia/supply-chain-demo:unsigned
+          ports:
+            - containerPort: 8000
+          securityContext:
+            allowPrivilegeEscalation: false
