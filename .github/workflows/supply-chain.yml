@@ -39,7 +39,15 @@ jobs:
           load: true
           push: false
           tags: supply-chain-demo:ci-scan
+      - name: Inspect installed Python packages
+        run: |
+          docker run --rm --entrypoint python \
+            supply-chain-demo:ci-scan \
+            -m pip show msgpack setuptools urllib3 || true
 
+          docker run --rm --entrypoint python \
+            supply-chain-demo:ci-scan \
+            -m pip check
       # Step 4: Scan Docker image using Trivy
       - name: Scan image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
